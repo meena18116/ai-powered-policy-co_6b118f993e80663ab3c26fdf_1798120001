@@ -1,34 +1,28 @@
-# Milestone 1: Architecture and environment
+# Milestone 3: Retrieval, reranking and assessment
 
 ## Included code
 
-Project configuration, router, shared application shell, demo role context, and runtime error handling.
+Demo assessment function, assessment and citation types, single-proposal progress display, citation/rewrite/escalation display, and batch assessment UI.
 
 These are unchanged files from the existing frontend demo, grouped by relevance to this milestone. Shared files appear in multiple milestones because they support more than one feature.
 
 ## File map
 
-- `.lovable/project.json` — Supporting source/configuration file; original path preserved.
-- `AGENTS.md` — Supporting source/configuration file; original path preserved.
-- `bun.lock` — Supporting source/configuration file; original path preserved.
-- `bunfig.toml` — Supporting source/configuration file; original path preserved.
-- `package.json` — Dependency list and commands for local development, builds, and tests.
-- `src/components/pg/TopBar.tsx` — Five-tab navigation and demo role switcher.
-- `src/components/pg/role.tsx` — In-memory demo role context; not real sign-in or authorization.
-- `src/lib/error-capture.ts` — Supporting source/configuration file; original path preserved.
-- `src/lib/error-page.ts` — Supporting source/configuration file; original path preserved.
-- `src/lib/lovable-error-reporting.ts` — Supporting source/configuration file; original path preserved.
-- `src/routeTree.gen.ts` — Supporting source/configuration file; original path preserved.
-- `src/router.tsx` — Router and per-request query client configuration.
-- `src/routes/__root.tsx` — Shared application shell, providers, styles, and notifications.
-- `src/server.ts` — Server rendering error wrapper.
-- `src/start.ts` — Request middleware and error handling.
-- `tsconfig.json` — Supporting source/configuration file; original path preserved.
-- `vite.config.ts` — Supporting source/configuration file; original path preserved.
+- `src/components/pg/ui.tsx` — Shared verdict badges, risk styles, headers, KPI cards, and CSV helper.
+- `src/components/ui/button.tsx` — Supporting source/configuration file; original path preserved.
+- `src/components/ui/progress.tsx` — Supporting source/configuration file; original path preserved.
+- `src/components/ui/skeleton.tsx` — Supporting source/configuration file; original path preserved.
+- `src/components/ui/table.tsx` — Supporting source/configuration file; original path preserved.
+- `src/components/ui/tabs.tsx` — Supporting source/configuration file; original path preserved.
+- `src/components/ui/textarea.tsx` — Supporting source/configuration file; original path preserved.
+- `src/lib/pg-data.ts` — Shared sample policies, generated chunks, keyword-based assessment function, citations, audit records, and benchmark cases. See POLICIES/chunksFor for M2, assess/Assessment for M3, and BENCH for M5.
+- `src/lib/utils.ts` — Shared class-name helper.
+- `src/routes/batch.tsx` — Batch input, demo assessments, progress, results, and CSV export.
+- `src/routes/index.tsx` — Single-proposal assessment screen, simulated progress, results, and evidence.
 
 ## Not implemented in the current project
 
-No Python virtual environment, Gemini API integration, embedding model, or reranking model is implemented.
+The assess function in pg-data.ts selects preset responses by keywords. Retrieval, reranking, progress stages, and citations are demo data/displays, not a real Gemini RAG pipeline.
 
 ## How to use
 
